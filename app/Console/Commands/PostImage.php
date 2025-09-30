@@ -132,6 +132,11 @@ class PostImage extends Command
 
         $twitterUserPostUrl = $this->getTwitterUserPostUrlForTweet($tweet);
 
+        if (!config('discord.webhook_url'))
+        {
+            return;
+        }
+
         try {
             $discordMessage = new DiscordTextMessage();
             $discordMessage->setUsername('Astolfo Image Poster');
