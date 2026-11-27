@@ -10,6 +10,7 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use RuntimeException;
 use Woeler\DiscordPhp\Exception\DiscordInvalidResponseException;
 use Woeler\DiscordPhp\Message\DiscordTextMessage;
 use Woeler\DiscordPhp\Webhook\DiscordWebhook;
@@ -88,6 +89,10 @@ class PostImage extends Command
     private function getTwitterUserPostUrlForTweet($tweet): string
     {
         $twitterUserName = config('twitter.user_name');
+
+        if ($tweet->status === 402) {
+            throw new RuntimeException($tweet->title);
+        }
 
         return "https://twitter.com/{$twitterUserName}/status/{$tweet->data->id}";
     }
